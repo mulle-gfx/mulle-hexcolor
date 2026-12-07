@@ -62,52 +62,35 @@ int  main( void)
 
 ## Add
 
+**This project is a component of the [mulle-gfx](//github.com/mulle-gfx/mulle-gfx) library.
+As such you usually will *not* add or install it individually, unless you
+specifically do not want to link against `mulle-gfx`.**
 
 
+### Add as an individual component
 
-
-### Add mulle-hexcolor as a cmake subproject
-
-In your code include its header:
-
-``` c
-#include <mulle-hexcolor/mulle-hexcolor.h>
-```
-
-Add mulle-hexcolor and its dependencies to your `CMakeLists.txt` with
-[FetchContent](https://cmake.org/cmake/help/latest/module/FetchContent.html):
-
-``` cmake
-include( FetchContent)
-
-include_directories( SYSTEM "${CMAKE_BINARY_DIR}/include")
-
-set( MULLE__CORE_TAG "master" CACHE STRING "branch or tag to fetch mulle-core from")
-
-FetchContent_Declare( MULLE__CORE
-   GIT_REPOSITORY https://github.com/mulle-core/mulle-core.git
-   GIT_TAG        "${MULLE__CORE_TAG}")
-FetchContent_MakeAvailable( MULLE__CORE)
-
-set( MULLE__HEXCOLOR_TAG "master" CACHE STRING "branch or tag to fetch mulle-hexcolor from")
-
-FetchContent_Declare( MULLE__HEXCOLOR
-   GIT_REPOSITORY https://github.com/mulle-gfx/mulle-hexcolor.git
-   GIT_TAG        "${MULLE__HEXCOLOR_TAG}")
-FetchContent_MakeAvailable( MULLE__HEXCOLOR)
-
-target_link_libraries( ${PROJECT_NAME} PUBLIC mulle-hexcolor)
-```
-
-Or add to your mulle-sde project with:
+Use [mulle-sde](https://mulle-sde.github.io/) to add mulle-hexcolor to your project:
 
 ``` sh
 mulle-sde add github:mulle-gfx/mulle-hexcolor
 ```
 
+To only add the sources of mulle-hexcolor with dependency
+sources use [clib](https://github.com/clibs/clib):
+
+
+``` sh
+clib install --out src/mulle-gfx mulle-gfx/mulle-hexcolor
+```
+
+Add `-isystem src/mulle-gfx` to your `CFLAGS` and compile all the sources that were downloaded with your project.
+
+
 ## Install
 
-Use [mulle-sde](//github.com/mulle-sde) to build and install mulle-hexcolor and all dependencies:
+### Install with mulle-sde
+
+Use [mulle-sde](https://mulle-sde.github.io/) to build and install mulle-hexcolor and all dependencies:
 
 ``` sh
 mulle-sde install --prefix /usr/local \
@@ -122,16 +105,12 @@ Install the requirements:
 |----------------------------------------------|-----------------------
 | [mulle-core](https://github.com/mulle-core/mulle-core)             | 🌋 Amalgamated library of mulle-core + mulle-concurrent + mulle-c
 
-Download the latest [tar](https://github.com/mulle-gfx/mulle-hexcolor/archive/refs/tags/latest.tar.gz) or [zip](https://github.com/mulle-gfx/mulle-hexcolor/archive/refs/tags/latest.zip) archive and unpack it.
-
 Install **mulle-hexcolor** into `/usr/local` with [cmake](https://cmake.org):
 
 ``` sh
-PREFIX_DIR="/usr/local"
-cmake -B build                               \
-      -DMULLE_SDK_PATH="${PREFIX_DIR}"       \
-      -DCMAKE_INSTALL_PREFIX="${PREFIX_DIR}" \
-      -DCMAKE_PREFIX_PATH="${PREFIX_DIR}"    \
+cmake -B build \
+      -DCMAKE_INSTALL_PREFIX=/usr/local \
+      -DCMAKE_PREFIX_PATH=/usr/local \
       -DCMAKE_BUILD_TYPE=Release &&
 cmake --build build --config Release &&
 cmake --install build --config Release
