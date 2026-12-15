@@ -1,6 +1,9 @@
 ### 0.0.3
 
 
+
+
+
 * document adding mulle-hexcolor as a CMake FetchContent subproject, including linking with ``target_link_libraries(` ... mulle-hexcolor)`
 * add download instructions for the release tar/zip archives before building
 * update the cmake install example to use ``MULLE_SDK_PATH`` alongside ``CMAKE_INSTALL_PREFIX`/`CMAKE_PREFIX_PATH``
